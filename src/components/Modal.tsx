@@ -1,0 +1,6 @@
+import { useEffect, useRef, type ReactNode } from 'react'
+export function Modal({title,onClose,children}:{title:string;onClose:()=>void;children:ReactNode}) {
+ const ref=useRef<HTMLDialogElement>(null)
+ useEffect(()=>{const previous=document.activeElement as HTMLElement|null; const dialog=ref.current!; dialog.showModal(); return ()=>{dialog.close();previous?.focus()}},[])
+ return <dialog ref={ref} onCancel={e=>{e.preventDefault();onClose()}} aria-labelledby="modal-title"><header className="modal-header"><h2 id="modal-title">{title}</h2><button className="icon-button" onClick={onClose} aria-label="关闭">×</button></header>{children}</dialog>
+}
