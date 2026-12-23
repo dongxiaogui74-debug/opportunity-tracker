@@ -56,3 +56,11 @@ npm run build
 - [PRD.md](./PRD.md)：产品规则与验收标准。
 - [AGENTS.md](./AGENTS.md)：工程及 AI 开发规范。
 - [PLAN.md](./PLAN.md)：开发任务、验证记录与人工验收结论。
+
+## GitHub Pages 自动部署
+
+预期地址：https://dongxiaogui74-debug.github.io/opportunity-tracker/ （部署与访问结果以 Actions 和线上验证为准）。
+
+GitHub Pages Source 选择 GitHub Actions。main 推送或在 Actions 中手动运行 Deploy GitHub Pages，使用 Node.js 22.12.0 执行 npm ci → lint → test → build，仅全部成功后上传 dist 并部署。工作流使用官方 Pages Actions、最小任务权限及 pages 并发组。
+
+生产构建 base 为 /opportunity-tracker/，本地开发仍使用 /；图标使用 %BASE_URL%。线上与 localhost 的 LocalStorage 隔离，不会自动迁移本地数据。不要将 dist、node_modules 或凭据提交到仓库。

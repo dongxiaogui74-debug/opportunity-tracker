@@ -51,3 +51,9 @@
 - 未经用户明确确认，不执行 Git Commit、Git Push、部署、历史重写、强制推送或破坏性恢复操作。
 - node_modules、dist、环境变量及密钥不得提交；不把真实客户信息、凭据或敏感日志写入文档与示例。
 - 每次交付说明实际文件变动、验证结果、未完成项及限制；PLAN 仅在标准实际满足时标为完成。
+
+## Pages 发布规范
+
+本轮用户已授权 Git Add、Commit、Push 及 GitHub Pages 部署。仅 main 可部署；后续发布仍遵循用户授权范围。使用 .github/workflows/deploy.yml，Node.js 22.12.0，npm ci 后按序通过 lint、test、build，deploy 必须依赖 build 成功，禁止忽略质量检查失败。构建任务 contents:read，部署任务 pages:write 和 id-token:write；pages 并发组不取消进行中的部署。
+
+生产 base 固定为 /opportunity-tracker/，开发为 /。新增资源使用 Vite 导入或 BASE_URL，构建后检查资源存在且路径匹配。GitHub Actions 使用官方兼容版本，调整前核对官方发布资料。不得提交产物或凭据，不修改系统权限，不强推。仅在远程运行成功和线上资源检查通过后报告对应结果；未验证的浏览器交互保持待验收。
