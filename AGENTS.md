@@ -54,6 +54,10 @@
 
 ## Pages 发布规范
 
-本轮用户已授权 Git Add、Commit、Push 及 GitHub Pages 部署。仅 main 可部署；后续发布仍遵循用户授权范围。使用 .github/workflows/deploy.yml，Node.js 22.12.0，npm ci 后按序通过 lint、test、build，deploy 必须依赖 build 成功，禁止忽略质量检查失败。构建任务 contents:read，部署任务 pages:write 和 id-token:write；pages 并发组不取消进行中的部署。
+V1.0.0 发布阶段用户曾授权 Git 操作及 Pages 部署；该授权不适用于当前迭代。仅 main 可部署；后续发布仍遵循用户授权范围。使用 .github/workflows/deploy.yml，Node.js 22.12.0，npm ci 后按序通过 lint、test、build，deploy 必须依赖 build 成功，禁止忽略质量检查失败。构建任务 contents:read，部署任务 pages:write 和 id-token:write；pages 并发组不取消进行中的部署。
 
 生产 base 固定为 /opportunity-tracker/，开发为 /。新增资源使用 Vite 导入或 BASE_URL，构建后检查资源存在且路径匹配。GitHub Actions 使用官方兼容版本，调整前核对官方发布资料。不得提交产物或凭据，不修改系统权限，不强推。仅在远程运行成功和线上资源检查通过后报告对应结果；未验证的浏览器交互保持待验收。
+
+## V1.1.0 当前迭代约束
+
+仅在 feature/overdue-reminder 开发；本轮授权修改、测试和构建，禁止 Commit、Push、Merge、部署或修改 main。本地服务继续由用户管理。逾期仅为派生数据，禁止改存储键或数据版本、禁止读取时写回。统一使用本地当天和日历日差，统计不受过滤影响；补充日期边界、筛选组合、CRUD 联动及 V1.0 数据兼容测试。交付保留待人工验收状态。
